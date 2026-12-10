@@ -23,10 +23,13 @@ private class DirtyList<T:Model<T>> {
 		if (p.isDirty()) return;
 		addCount++;
 
-		// Skip if immediate parent is already in list
+		// Skip if any parent is already in list
 		var parent = p.parent;
-		if (parent != null && parent.isDirty())
-			return;
+		while (parent != null) {
+			if (parent.isDirty())
+				return;
+			parent = parent.parent;
+		}
 
 		if (tail == null) {
 			p.dirtyPrev = null;
