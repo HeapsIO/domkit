@@ -177,6 +177,7 @@ class MarkupParser {
 		}
 		var r_prefix = ~/^([a-z]+)/;
 		var r_string = ~/^['"]([^'"]*)['"]$/;
+		var r_lineBreaks = ~/^\s*\n\s*|\s*\n\s*$/g;
 		function emitCode() {
 			var fullText = buf.toString();
 			var text = StringTools.trim(fullText);
@@ -211,7 +212,7 @@ class MarkupParser {
 				return;
 			}
 			addChild({
-				kind : Text(text),
+				kind : Text(r_lineBreaks.replace(fullText, "")),
 				pmin : start,
 				pmax : start + text.length,
 				children : [],
